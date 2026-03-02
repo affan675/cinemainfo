@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Info - Discover Films & Movie Details | Movie Search Database</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Cinema Info - Your ultimate movie search database. Discover detailed information about films, ratings, cast, crew, and reviews powered by OMDb. Search thousands of movies instantly.">
+    <meta name="keywords"
+        content="cinema, movies, film database, movie search, IMDB ratings, film information, movie details, cinema database">
+    <meta name="author" content="Cinema Info">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Cinema Info - Discover Films & Movie Details">
+    <meta property="og:description"
+        content="Search and explore detailed movie information including ratings, cast, crew, plot summaries, and more on Cinema Info.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cinema Info">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://cinemainfo.vercel.app/icon.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:url" content="https://cinemainfo.vercel.app">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cinema Info - Discover Films & Movie Details">
+    <meta name="twitter:description"
+        content="Search and explore detailed movie information including ratings, cast, crew, plot summaries, and more.">
+    <meta name="twitter:image" content="https://cinemainfo.vercel.app/icon.svg">
+    <meta name="twitter:creator" content="@cinemainfo">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://cinemainfo.vercel.app">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="/icon.svg">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cinema Info">
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://www.omdbapi.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://www.omdbapi.com">
+
+    <!-- Using Tailwind for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JSON-LD Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cinema Info",
+      "alternateName": "Movie Search Database",
+      "description": "Movie search database with detailed film information, ratings, cast, and crew details",
+      "url": "https://cinemainfo.vercel.app",
+      "image": "https://cinemainfo.vercel.app/icon.svg",
+      "applicationCategory": "MultimediaApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://cinemainfo.vercel.app/?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Cinema Info",
+        "url": "https://cinemainfo.vercel.app"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cinema Info",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cinemainfo.vercel.app/icon.svg",
+          "width": 400,
+          "height": 400
+        }
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #fafafa;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Movie Row Styling */
+        .movie-row {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: padding 0.3s ease, color 0.3s ease;
+        }
+
+        .movie-row:hover {
+            padding-left: 20px;
+            padding-right: 20px;
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .movie-row:hover .movie-title {
+            font-style: italic;
+        }
+
+        /* Loading state */
+        .loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        ::selection {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full p-6 md:p-10 flex justify-between items-center z-50">
+        <h1 class="text-sm md:text-base font-bold tracking-[0.2em] uppercase">Cinema Info</h1>
+    </header>
+
+    <main class="pt-32 md:pt-48 px-6 md:px-10 max-w-7xl mx-auto pb-32 relative z-10">
+
+        <!-- Hero Section -->
+        <section class="mb-24 md:mb-32">
+            <p class="text-zinc-400 uppercase tracking-widest text-xs md:text-sm mb-6">
+                Cinema Info - Movie Database
+            </p>
+            <h2 class="text-5xl md:text-[8rem] leading-[0.9] font-bold tracking-tighter uppercase max-w-5xl">
+                Discover <br />
+                <span class="text-zinc-500 font-serif font-light tracking-normal lowercase italic">your next</span>
+                Film.
+            </h2>
+        </section>
+
+        <!-- Search Section -->
+        <section class="mb-16">
+            <div class="relative max-w-xl">
+                <i data-lucide="search" class="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500"></i>
+                <input type="text" id="search-input" placeholder="Search movie titles, actors, directors..."
+                    class="interactive-el w-full bg-transparent border-b border-zinc-800 py-4 pl-10 pr-4 text-lg md:text-xl focus:outline-none focus:border-zinc-300 transition-colors placeholder:text-zinc-700"
+                    data-cursor="Type" aria-label="Search movies in Cinema Info database">
+            </div>
+            <p class="text-zinc-600 text-xs mt-2">Powered by <a href="https://www.omdbapi.com/apikey.aspx"
+                    target="_blank" rel="noopener noreferrer"
+                    class="text-zinc-400 hover:text-white transition-colors underline">OMDb API</a> - Search thousands
+                of films with detailed
+                information</p>
+        </section>
+
+        <!-- Movie List -->
+        <section aria-labelledby="movie-list-heading">
+            <h2 id="movie-list-heading" class="sr-only">Movie Search Results</h2>
+            <div class="flex text-xs uppercase tracking-widest text-zinc-500 mb-4 px-2">
+                <div class="flex-1">Title</div>
+                <div class="hidden md:block w-32 text-right">Year</div>
+                <div class="hidden md:block w-24 text-right">Type</div>
+                <div class="hidden md:block w-20 text-right">Rating</div>
+            </div>
+
+            <ul id="movie-list" class="flex flex-col" role="list">
+                <!-- Movies will be injected here via JS -->
+            </ul>
+
+            <div id="no-results" class="hidden py-10 text-zinc-500 italic font-serif text-xl" role="status"
+                aria-live="polite">
+                No films found. Try another search.
+            </div>
+
+            <div id="error-message" class="hidden py-10 text-red-500 italic font-serif text-xl" role="alert"
+                aria-live="assertive">
+                Error: Unable to fetch movies. Please check your API key or try again later.
+            </div>
+
+            <div id="loading" class="hidden py-10 text-zinc-500 italic font-serif text-xl" role="status"
+                aria-live="polite">
+                Searching movies...
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Elements
+        const movieListEl = document.getElementById('movie-list');
+        const searchInput = document.getElementById('search-input');
+        const noResultsEl = document.getElementById('no-results');
+        const errorMessageEl = document.getElementById('error-message');
+        const loadingEl = document.getElementById('loading');
+
+        // OMDb API Configuration - Multiple Keys (1000 requests/day each)
+        const API_KEYS = [
+            "811af16d",
+            "2031eed0",
+            "69c076f7",
+            "1290829e"
+        ];
+        const API_BASE_URL = "https://www.omdbapi.com/";
+
+        let currentKeyIndex = 0;
+        let requestCount = 0;
+        const REQUESTS_PER_KEY = 1000;
+        let debounceTimer;
+        let allMovies = [];
+
+        // Get the current API key and rotate if needed
+        function getApiKey() {
+            // Check if we need to rotate to the next key
+            if (requestCount >= REQUESTS_PER_KEY) {
+                currentKeyIndex = (currentKeyIndex + 1) % API_KEYS.length;
+                requestCount = 0;
+                console.log(`Rotated to API key ${currentKeyIndex + 1} of ${API_KEYS.length}`);
+            }
+            return API_KEYS[currentKeyIndex];
+        }
+
+        // Fetch movies from OMDb API
+        async function searchMovies(query) {
+            if (query.trim().length === 0) {
+                movieListEl.innerHTML = '';
+                noResultsEl.classList.add('hidden');
+                loadingEl.classList.add('hidden');
+                return;
+            }
+
+            loadingEl.classList.remove('hidden');
+            noResultsEl.classList.add('hidden');
+            movieListEl.innerHTML = '';
+
+            try {
+                const API_KEY = getApiKey();
+                const url = `${API_BASE_URL}?s=${encodeURIComponent(query)}&page=1&apikey=${API_KEY}`;
+                console.log('Fetching from OMDb API (Key ' + (currentKeyIndex + 1) + ' of ' + API_KEYS.length + ')');
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                requestCount++;
+                console.log('API Response:', data);
+                console.log(`Requests used: ${requestCount}/${REQUESTS_PER_KEY}`);
+
+                loadingEl.classList.add('hidden');
+                errorMessageEl.classList.add('hidden');
+                noResultsEl.classList.add('hidden');
+                movieListEl.innerHTML = '';
+
+                if (data.Response === 'True' && data.Search && Array.isArray(data.Search)) {
+                    allMovies = data.Search;
+                    renderMovies(allMovies);
+                } else if (data.Error) {
+                    console.log('API Error:', data.Error);
+                    errorMessageEl.classList.remove('hidden');
+                } else {
+                    console.log('No search results');
+                    noResultsEl.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error fetching movies:', error);
+                movieListEl.innerHTML = '';
+                loadingEl.classList.add('hidden');
+                errorMessageEl.classList.remove('hidden');
+            }
+        }
+
+        // Render Movies
+        function renderMovies(movies) {
+            movieListEl.innerHTML = '';
+
+            if (movies.length === 0) {
+                noResultsEl.classList.remove('hidden');
+            } else {
+                noResultsEl.classList.add('hidden');
+
+                movies.forEach((movie, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'movie-row group cursor-pointer flex items-center py-6 md:py-8 px-2 text-zinc-400';
+                    li.dataset.imdbid = movie.imdbID;
+                    li.dataset.cursor = 'View';
+
+                    // Set poster image
+                    if (movie.Poster && movie.Poster !== 'N/A') {
+                        li.dataset.image = movie.Poster;
+                    }
+
+                    const rating = movie.imdbRating ? parseFloat(movie.imdbRating).toFixed(1) : 'N/A';
+
+                    li.innerHTML = `
+                        <div class="flex-1 text-2xl md:text-4xl font-bold uppercase tracking-tighter text-zinc-100 movie-title transition-all duration-300 group-hover:pl-4">
+                            ${movie.Title}
+                        </div>
+                        <div class="hidden md:block w-32 text-right text-sm tracking-wide group-hover:text-zinc-200 transition-colors">${movie.Year}</div>
+                        <div class="hidden md:block w-24 text-right text-sm group-hover:text-zinc-200 transition-colors">${movie.Type.charAt(0).toUpperCase() + movie.Type.slice(1)}</div>
+                        <div class="hidden md:block w-20 text-right text-sm font-serif italic group-hover:text-yellow-400 transition-colors">${rating}</div>
+                    `;
+
+                    // Add click event to fetch full details
+                    li.addEventListener('click', async () => {
+                        await fetchMovieDetails(movie.imdbID);
+                    });
+
+                    movieListEl.appendChild(li);
+                });
+            }
+        }
+
+        // Fetch full movie details from OMDb
+        async function fetchMovieDetails(imdbID) {
+            try {
+                const API_KEY = getApiKey();
+                const response = await fetch(
+                    `${API_BASE_URL}?i=${imdbID}&apikey=${API_KEY}`
+                );
+                const movieData = await response.json();
+
+                requestCount++;
+
+                // Store in localStorage
+                localStorage.setItem("data", JSON.stringify(movieData));
+
+                // Navigate to detail page
+                window.location.href = 'detail.html';
+            } catch (error) {
+                console.error('Error fetching movie details:', error);
+            }
+        }
+
+        // Search Listener with debounce
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                searchMovies(e.target.value);
+            }, 300);
+        });
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registered:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+    </script>
+</body>
+
+</html>

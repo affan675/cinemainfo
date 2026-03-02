@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Info - Movie Details | Search Films & Get Ratings</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Cinema Info - Detailed movie information including cast, crew, ratings, plot summaries, box office, awards and more. Your comprehensive film database.">
+    <meta name="keywords"
+        content="movie details, film information, cast and crew, movie ratings, IMDB ratings, film synopsis, cinema database">
+    <meta name="author" content="Cinema Info">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="language" content="English">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Cinema Info - Movie Details & Information">
+    <meta property="og:description"
+        content="Get detailed movie information including ratings, cast, crew, plot, box office, and awards on Cinema Info.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cinema Info">
+    <meta property="og:image" content="https://cinemainfo.vercel.app/icon.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cinema Info - Movie Details & Information">
+    <meta name="twitter:image" content="https://cinemainfo.vercel.app/icon.svg">
+    <meta name="twitter:creator" content="@cinemainfo">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://cinemainfo.vercel.app/detail">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="/icon.svg">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cinema Info">
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+
+    <!-- Using Tailwind for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JSON-LD Structured Data for Movie Details -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Movie",
+      "name": "Movie Title",
+      "description": "Get detailed information about this movie including cast, crew, ratings, and plot summary on Cinema Info.",
+      "image": "https://cinemainfo.vercel.app/icon.svg",
+      "datePublished": "release_year",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "rating_value",
+        "bestRating": "10",
+        "worstRating": "1"
+      },
+      "mainEntity": {
+        "@type": "Thing",
+        "name": "Movie Title"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #fafafa;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ::selection {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full p-6 md:p-10 flex justify-between items-center z-50 mix-blend-difference">
+        <a href="index.html"
+            class="text-[16px] md:text-base font-bold tracking-[0.2em] uppercase hover:opacity-50 transition-opacity"
+            title="Return to Cinema Info search">
+            ← Back
+        </a>
+    </header>
+
+    <main class="pt-32 md:pt-48 px-6 md:px-10 max-w-7xl mx-auto pb-32 relative z-10">
+
+        <!-- Movie Detail Container -->
+        <section id="movie-detail" class="mb-16" aria-labelledby="movie-title">
+            <!-- Will be populated by JavaScript -->
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const container = document.getElementById('movie-detail');
+
+        // Get movie data from localStorage
+        let movieData = JSON.parse(localStorage.getItem("data"));
+
+        if (!movieData) {
+            container.innerHTML = `
+                <div class="text-center py-20">
+                    <p class="text-zinc-500 italic font-serif text-xl mb-6">No movie data found</p>
+                    <a href="index.html" class="text-zinc-300 hover:text-white transition-colors">Return to Cinema Info search</a>
+                </div>
+            `;
+        } else {
+            // Update page title with movie name for SEO
+            document.title = `${movieData.Title} - Cinema Info | Movie Details & Ratings`;
+
+            // Update meta tags for this specific movie
+            document.querySelector('meta[name="description"]').content =
+                `${movieData.Title} - ${movieData.Plot || 'Detailed movie information'} | Cinema Info`;
+
+            // Update canonical URL
+            document.querySelector('link[rel="canonical"]').href =
+                `https://cinemainfo.vercel.app/detail/${movieData.imdbID}`;
+
+            // Build the detail page
+            const poster = movieData.Poster && movieData.Poster !== 'N/A'
+                ? movieData.Poster
+                : 'https://via.placeholder.com/300x450?text=No+Image';
+
+            const rating = parseFloat(movieData.imdbRating) || 'N/A';
+            const isRecommended = rating > 8.5 && rating !== 'N/A';
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                    <!-- Poster Image -->
+                    <div class="md:col-span-1">
+                        <div class="relative group overflow-hidden rounded-lg border border-zinc-700">
+                            <img 
+                                src="${poster}" 
+                                alt="${movieData.Title} - Movie Poster"
+                                title="${movieData.Title} Poster"
+                                class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            ${isRecommended ? `<div class="absolute top-4 right-4 bg-yellow-400 text-black px-3 py-1 rounded text-xs font-bold">RECOMMENDED</div>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="md:col-span-2">
+                        <h1 id="movie-title" class="text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 leading-tight">
+                            ${movieData.Title}
+                        </h1>
+                        
+                        <div class="flex flex-wrap gap-6 mb-8 text-zinc-400">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Year</p>
+                                <p class="text-lg font-semibold text-white">${movieData.Year}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Runtime</p>
+                                <p class="text-lg font-semibold text-white">${movieData.Runtime || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Rated</p>
+                                <p class="text-lg font-semibold text-white">${movieData.Rated || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">IMDB Rating</p>
+                                <p class="text-lg font-semibold ${isRecommended ? 'text-yellow-400' : 'text-white'}">${rating}/10</p>
+                            </div>
+                        </div>
+
+                        <!-- Plot -->
+                        <div class="mb-10">
+                            <p class="text-xs uppercase tracking-widest text-zinc-600 mb-3">Synopsis</p>
+                            <p class="text-base leading-relaxed text-zinc-300">
+                                ${movieData.Plot || 'No plot available'}
+                            </p>
+                        </div>
+
+                        <!-- Key Details -->
+                        <div class="grid grid-cols-1 gap-6">
+                            ${movieData.Director ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Director</p>
+                                <p class="text-base text-zinc-100">${movieData.Director}</p>
+                            </div>
+                            ` : ''}
+                            
+                            ${movieData.Writers ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Writers</p>
+                                <p class="text-base text-zinc-100">${movieData.Writers}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.Actors ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Cast</p>
+                                <p class="text-base text-zinc-100">${movieData.Actors}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.Genre ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Genre</p>
+                                <p class="text-base text-zinc-100">${movieData.Genre}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.Country ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Country</p>
+                                <p class="text-base text-zinc-100">${movieData.Country}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.Language ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Language</p>
+                                <p class="text-base text-zinc-100">${movieData.Language}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.BoxOffice && movieData.BoxOffice !== 'N/A' ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Box Office</p>
+                                <p class="text-base text-zinc-100">${movieData.BoxOffice}</p>
+                            </div>
+                            ` : ''}
+
+                            ${movieData.Awards && movieData.Awards !== 'N/A' ? `
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">Awards</p>
+                                <p class="text-base text-zinc-100">${movieData.Awards}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                ${movieData.Ratings && movieData.Ratings.length > 0 ? `
+                <div class="border-t border-zinc-700 pt-12">
+                    <h2 class="text-3xl font-bold uppercase tracking-tighter mb-8">Ratings</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${movieData.Ratings.map(rating => `
+                        <div class="border border-zinc-700 rounded p-4">
+                            <p class="text-xs uppercase tracking-widest text-zinc-600 mb-2">${rating.Source}</p>
+                            <p class="text-2xl font-bold text-yellow-400">${rating.Value}</p>
+                        </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+        }
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registered:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

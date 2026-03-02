@@ -1,0 +1,8 @@
+/* Netlify Redirects File */
+/* Redirect rules for Netlify hosting */
+
+# Redirect detail page
+/detail /detail.html 200
+
+# Catch-all for single page application
+/* /index.html 200

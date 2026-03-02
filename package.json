@@ -1,0 +1,39 @@
+{
+  "name": "cinema-info",
+  "version": "1.0.0",
+  "description": "Cinema Info - Movie search database with detailed film information, ratings, and cast details",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static site - no build needed'",
+    "start": "python -m http.server 3000",
+    "preview": "python -m http.server 3000"
+  },
+  "keywords": [
+    "cinema",
+    "movies",
+    "film database",
+    "movie search",
+    "IMDB ratings",
+    "film information",
+    "movie details",
+    "cinema database",
+    "OMDb API"
+  ],
+  "author": "Cinema Info",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cinema-info.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/cinema-info/issues"
+  },
+  "homepage": "https://cinemainfo.com",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

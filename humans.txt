@@ -1,0 +1,39 @@
+/* humanstxt.org */
+/* The humans responsible & technology colophon */
+
+/* TEAM */
+  Name: Cinema Info Team
+  Site: https://cinemainfo.vercel.app
+  Twitter: @cinemainfo
+  Location: Online
+
+/* THANKS */
+  OMDb API: https://www.omdbapi.com
+  Tailwind CSS: https://tailwindcss.com
+  Lucide Icons: https://lucide.dev
+  Google Fonts: https://fonts.google.com
+  Vercel: https://vercel.com
+
+/* TECHNOLOGY COLOPHON */
+
+  Language: HTML5, CSS3, JavaScript (ES6+)
+  Framework: Vanilla JS
+  CSS Framework: Tailwind CSS
+  Icon Library: Lucide Icons
+  Fonts: Inter, Playfair Display
+  Icons/Logo: SVG
+  APIs: OMDb API (https://www.omdbapi.com)
+  Hosting: Vercel / Netlify
+  Repository: Git
+  Version Control: GitHub
+  Build Tools: Node.js, npm
+  Package Manager: npm
+
+/* STANDARDS */
+  HTML5 Validation: https://validator.w3.org/
+  CSS3 Validation: https://jigsaw.w3.org/css-validator/
+  WCAG 2.1 Compliance: Level AA
+  Web Standards: W3C
+
+/* LAST UPDATED */
+  2026-03-02
